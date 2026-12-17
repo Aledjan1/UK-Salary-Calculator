@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculate your estimated UK take-home salary."
+    />
+    <title>UK Salary Calculator</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="logo">£</div>
+          <div>
+            <h1>UK Salary Calculator</h1>
+            <p>Know what you really earn.</p>
+          </div>
+        </div>
+        <span class="country-badge">🇬🇧 England</span>
+      </header>
+
+      <section class="intro">
+        <h2>Calculate your take-home pay</h2>
+        <p>
+          Understand your salary after Income Tax and National Insurance
+          deductions.
+        </p>
+      </section>
+
+      <div class="dashboard">
+        <section class="card input-card">
+          <span class="section-label">SALARY DETAILS</span>
+
+          <label for="salary-input"> Annual gross salary </label>
+
+          <div class="input-wrapper">
+            <span>£</span>
+            <input
+              type="number"
+              id="salary-input"
+              placeholder="35000"
+              min="0"
+              step="0.01"
+            />
+          </div>
+
+          <p id="error-message" role="alert"></p>
+
+          <div class="tax-details">
+            <div class="detail-row">
+              <span>Tax year</span>
+              <strong>2026/2027</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Tax code</span>
+              <strong>1257L</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Region</span>
+              <strong>England</strong>
+            </div>
+          </div>
+
+          <button id="calculate-btn" class="primary-btn">
+            Calculate take-home pay
+          </button>
+
+          <button id="reset-btn" class="secondary-btn">Reset calculator</button>
+
+          <div class="info-box">
+            <span class="info-icon">i</span>
+            <p>
+              Calculations assume a standard tax allowance and exclude pension
+              contributions, student loans and other deductions.
+            </p>
+          </div>
+        </section>
+
+        <section class="card result-card">
+          <span class="section-label">YOUR TAKE-HOME PAY</span>
+
+          <div class="main-result">
+            <p>Monthly net salary</p>
+            <h2 id="monthly-net">£0.00</h2>
+            <span>After tax and National Insurance</span>
+          </div>
+
+          <div class="salary-distribution">
+            <div class="distribution-heading">
+              <h3>Salary breakdown</h3>
+              <span id="deduction-rate">0% deductions</span>
+            </div>
+
+            <div class="distribution-bar">
+              <div id="net-bar"></div>
+              <div id="tax-bar"></div>
+              <div id="ni-bar"></div>
+            </div>
+
+            <div class="legend">
+              <span>
+                <i class="dot net-dot"></i>
+                Take-home
+              </span>
+              <span>
+                <i class="dot tax-dot"></i>
+                Income Tax
+              </span>
+              <span>
+                <i class="dot ni-dot"></i>
+                NI
+              </span>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <div class="breakdown-row">
+              <span>Annual gross salary</span>
+              <strong id="gross-salary">£0.00</strong>
+            </div>
+
+            <div class="breakdown-row">
+              <span>Income Tax</span>
+              <strong id="income-tax" class="tax-value"> £0.00 </strong>
+            </div>
+
+            <div class="breakdown-row">
+              <span>National Insurance</span>
+              <strong id="national-insurance" class="ni-value"> £0.00 </strong>
+            </div>
+
+            <div class="breakdown-row total-row">
+              <span>Annual net salary</span>
+              <strong id="annual-net">£0.00</strong>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="summary-grid">
+        <article class="card summary-card">
+          <span class="summary-icon">W</span>
+          <p>Weekly take-home</p>
+          <h3 id="weekly-net">£0.00</h3>
+          <span>Average per week</span>
+        </article>
+
+        <article class="card summary-card">
+          <span class="summary-icon">M</span>
+          <p>Monthly gross pay</p>
+          <h3 id="monthly-gross">£0.00</h3>
+          <span>Before deductions</span>
+        </article>
+
+        <article class="card summary-card">
+          <span class="summary-icon">D</span>
+          <p>Total annual deductions</p>
+          <h3 id="total-deductions">£0.00</h3>
+          <span>Income Tax + NI</span>
+        </article>
+
+        <article class="card summary-card">
+          <span class="summary-icon">%</span>
+          <p>Take-home percentage</p>
+          <h3 id="take-home-rate">0%</h3>
+          <span>Percentage of gross salary</span>
+        </article>
+      </section>
+
+      <footer>
+        <p>UK Salary Calculator · Estimates for educational purposes.</p>
+        <p>Built with HTML, CSS and JavaScript.</p>
+      </footer>
+    </main>
+    <script src="index.js"></script>
+  </body>
+</html>
